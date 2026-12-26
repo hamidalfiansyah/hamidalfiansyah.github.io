@@ -1,10 +1,5 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
-
-gsap.registerPlugin(ScrollTrigger, SplitText);
 import {
   ArrowUpRight,
   Check,
@@ -289,8 +284,6 @@ export default function App() {
       anchors: true,
     });
 
-    lenis.on('scroll', ScrollTrigger.update);
-
     let rafId = 0;
     function raf(time: number) {
       lenis.raf(time);
@@ -298,48 +291,7 @@ export default function App() {
     }
     rafId = requestAnimationFrame(raf);
 
-    const ctx = gsap.context(() => {
-      const headings = gsap.utils.toArray<HTMLElement>('main h1, main h2');
-      headings.forEach((heading) => {
-        const split = new SplitText(heading, { type: 'words' });
-        gsap.from(split.words, {
-          opacity: 0,
-          y: 22,
-          duration: 0.65,
-          stagger: 0.06,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: heading,
-            start: 'top 88%',
-            once: true,
-          },
-        });
-      });
-
-      const sections = gsap.utils.toArray<HTMLElement>('main section');
-      sections.forEach((section) => {
-        const items = section.querySelectorAll<HTMLElement>(
-          '.btn-interactive, article, dl > div'
-        );
-        if (items.length === 0) return;
-
-        gsap.from(items, {
-          opacity: 0,
-          y: 20,
-          duration: 0.55,
-          stagger: 0.08,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 82%',
-            once: true,
-          },
-        });
-      });
-    });
-
     return () => {
-      ctx.revert();
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
@@ -451,7 +403,7 @@ export default function App() {
         >
           <div
             aria-hidden="true"
-            className="hero-grid-pattern pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+            className="hero-grid-pattern pointer-events-none absolute inset-0 mask-[radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
           />
 
           <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
@@ -605,13 +557,13 @@ export default function App() {
                       src={unibaLogo}
                       alt="Universitas Bina Bangsa"
                       title="Universitas Bina Bangsa"
-                      className="h-24 w-auto object-contain grayscale opacity-70 transition-all duration-300 hover:scale-105 hover:grayscale-0 hover:opacity-100 hover:drop-shadow-[0_0_12px_rgba(234,179,8,0.35)]"
+                      className="h-24 w-auto cursor-pointer object-contain grayscale opacity-70 transition-all duration-300 hover:scale-105 hover:grayscale-0 hover:opacity-100 hover:drop-shadow-[0_0_12px_rgba(234,179,8,0.35)] active:scale-105 active:grayscale-0 active:opacity-100 active:drop-shadow-[0_0_12px_rgba(234,179,8,0.35)]"
                     />
                     <img
                       src={googleDevLogo}
                       alt="Google Developer"
                       title="Google Developer"
-                      className="h-20 w-auto object-contain grayscale opacity-70 transition-all duration-300 hover:scale-105 hover:grayscale-0 hover:opacity-100 hover:drop-shadow-[0_0_12px_rgba(66,133,244,0.35)]"
+                      className="h-20 w-auto cursor-pointer object-contain grayscale opacity-70 transition-all duration-300 hover:scale-105 hover:grayscale-0 hover:opacity-100 hover:drop-shadow-[0_0_12px_rgba(66,133,244,0.35)] active:scale-105 active:grayscale-0 active:opacity-100 active:drop-shadow-[0_0_12px_rgba(66,133,244,0.35)]"
                     />
                   </div>
                 </Reveal>
