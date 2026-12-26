@@ -1,4 +1,10 @@
 import { useEffect, useState, type MouseEvent } from 'react';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
+
+gsap.registerPlugin(ScrollTrigger, SplitText);
 import {
   ArrowUpRight,
   Check,
@@ -275,6 +281,69 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
   );
+
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.2,
+      smoothWheel: true,
+      anchors: true,
+    });
+
+    lenis.on('scroll', ScrollTrigger.update);
+
+    let rafId = 0;
+    function raf(time: number) {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    }
+    rafId = requestAnimationFrame(raf);
+
+    const ctx = gsap.context(() => {
+      const headings = gsap.utils.toArray<HTMLElement>('main h1, main h2');
+      headings.forEach((heading) => {
+        const split = new SplitText(heading, { type: 'words' });
+        gsap.from(split.words, {
+          opacity: 0,
+          y: 22,
+          duration: 0.65,
+          stagger: 0.06,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: heading,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      });
+
+      const sections = gsap.utils.toArray<HTMLElement>('main section');
+      sections.forEach((section) => {
+        const items = section.querySelectorAll<HTMLElement>(
+          '.btn-interactive, article, dl > div'
+        );
+        if (items.length === 0) return;
+
+        gsap.from(items, {
+          opacity: 0,
+          y: 20,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 82%',
+            once: true,
+          },
+        });
+      });
+    });
+
+    return () => {
+      ctx.revert();
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
 
   useEffect(() => {
     if (!selectedProject) return;
