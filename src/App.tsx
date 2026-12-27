@@ -21,8 +21,8 @@ const CONFIG = {
   whatsappNumber: '6285176937348',
   githubUrl: 'https://github.com/hamidalfiansyah',
   githubUsername: 'hamidalfiansyah',
-  instagramUrl: 'https://instagram.com/hamidallfiansyah',
-  instagramUsername: 'hamidallfiansyah',
+  instagramUrl: 'https://instagram.com/hamidlfiansyah',
+  instagramUsername: 'hamidalfiansyah',
   linkedinUrl: 'https://www.linkedin.com/in/hamid-alfiansyah-560059377',
   email: 'hamidlfiansyah@gmail.com',
 } as const;
