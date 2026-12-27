@@ -22,7 +22,7 @@ const CONFIG = {
   githubUrl: 'https://github.com/hamidalfiansyah',
   githubUsername: 'hamidalfiansyah',
   instagramUrl: 'https://instagram.com/hamidlfiansyah',
-  instagramUsername: 'hamidalfiansyah',
+  instagramUsername: 'hamidlfiansyah',
   linkedinUrl: 'https://www.linkedin.com/in/hamid-alfiansyah-560059377',
   email: 'hamidlfiansyah@gmail.com',
 } as const;
